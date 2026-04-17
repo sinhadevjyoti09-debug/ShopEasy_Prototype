@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ShopEasy - Your one-stop online shop for electronics, clothing, home goods, books, and sports gear. Best prices with free shipping.">
+    <title>ShopEasy — Online Shopping Made Easy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+    <!-- ======== NAVBAR ======== -->
+    <nav class="navbar" id="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <span class="logo-icon">🛍️</span>
+                <span class="logo">Shop<span>Easy</span></span>
+            </a>
+
+            <div class="menu-toggle" onclick="document.querySelector('.navbar-nav').classList.toggle('open')">
+                <span></span><span></span><span></span>
+            </div>
+
+            <div class="navbar-nav" id="main-nav">
+                <a href="index.html" class="nav-link active" id="nav-home">
+                    <span class="icon">🏠</span> Home
+                </a>
+                <a href="cart.html" class="nav-link cart-badge" id="nav-cart">
+                    <span class="icon">🛒</span> Cart
+                    <span class="cart-count" id="cart-count" style="display:none;">0</span>
+                </a>
+
+                <!-- Shown when logged out -->
+                <div id="auth-links" style="display:flex;gap:8px;">
+                    <a href="login.html" class="nav-link" id="nav-login">
+                        <span class="icon">👤</span> Login
+                    </a>
+                    <a href="register.html" class="btn btn-accent btn-sm" id="nav-register">
+                        Sign Up
+                    </a>
+                </div>
+
+                <!-- Shown when logged in -->
+                <div id="user-actions" style="display:none;align-items:center;gap:8px;">
+                    <span class="user-greeting">Hi, <strong>User</strong></span>
+                    <a href="admin.html" class="nav-link" id="admin-link" style="display:none;">
+                        <span class="icon">⚙️</span> Admin
+                    </a>
+                    <button class="nav-link" onclick="logout()">
+                        <span class="icon">🚪</span> Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ======== MAIN CONTENT ======== -->
+    <main class="main-content">
+        <div class="container">
+            <!-- Hero Banner -->
+            <section class="hero">
+                <h1>Discover Amazing Products ✨</h1>
+                <p>Shop the latest electronics, fashion, home goods, and more. Free shipping on all orders. Quality guaranteed.</p>
+                <a href="#products-section" class="btn btn-accent btn-lg">Shop Now →</a>
+            </section>
+
+            <!-- Search & Filters -->
+            <div class="search-filters">
+                <div class="search-box">
+                    <span class="search-icon">🔍</span>
+                    <input type="text" id="search-input" placeholder="Search products..." autocomplete="off">
+                </div>
+                <div class="filter-group">
+                    <select class="filter-select" id="category-filter">
+                        <option value="">All Categories</option>
+                        <option value="Electronics">Electronics</option>
+                        <option value="Clothing">Clothing</option>
+                        <option value="Home">Home</option>
+                        <option value="Books">Books</option>
+                        <option value="Sports">Sports</option>
+                    </select>
+                    <select class="filter-select" id="sort-filter">
+                        <option value="">Sort By</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="name">Name: A-Z</option>
+                    </select>
+                </div>
+                <div class="price-range">
+                    <input type="number" id="min-price" placeholder="Min ₹" min="0">
+                    <span>—</span>
+                    <input type="number" id="max-price" placeholder="Max ₹" min="0">
+                </div>
+            </div>
+
+            <!-- Category Tags -->
+            <div class="category-tags">
+                <button class="category-tag active" data-category="">All</button>
+                <button class="category-tag" data-category="Electronics">⚡ Electronics</button>
+                <button class="category-tag" data-category="Clothing">👕 Clothing</button>
+                <button class="category-tag" data-category="Home">🏠 Home</button>
+                <button class="category-tag" data-category="Books">📚 Books</button>
+                <button class="category-tag" data-category="Sports">⚽ Sports</button>
+            </div>
+
+            <!-- Product Grid -->
+            <section id="products-section">
+                <h2 class="section-title">
+                    All Products <span class="count" id="product-count">Loading...</span>
+                </h2>
+                <div class="product-grid" id="product-grid">
+                    <!-- Products loaded via JavaScript -->
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                    <div class="skeleton skeleton-card"></div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- ======== FOOTER ======== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">🛍️ Shop<span>Easy</span></div>
+            <p>© 2026 ShopEasy. All rights reserved. Built with ❤️</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/products.js"></script>
+</body>
+</html>

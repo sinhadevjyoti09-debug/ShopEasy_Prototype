@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Order confirmed! Thank you for shopping with ShopEasy.">
+    <title>Order Confirmed — ShopEasy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <span class="logo-icon">🛍️</span>
+                <span class="logo">Shop<span>Easy</span></span>
+            </a>
+            <div class="navbar-nav">
+                <a href="index.html" class="nav-link"><span class="icon">🏠</span> Home</a>
+                <a href="cart.html" class="nav-link"><span class="icon">🛒</span> Cart</a>
+                <div id="auth-links" style="display:none;"></div>
+                <div id="user-actions" style="display:flex;align-items:center;gap:8px;">
+                    <span class="user-greeting">Hi, <strong>User</strong></span>
+                    <button class="nav-link" onclick="logout()"><span class="icon">🚪</span> Logout</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <div class="container">
+            <div id="confirmation-container">
+                <div class="spinner"></div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-brand">🛍️ Shop<span>Easy</span></div>
+            <p>© 2026 ShopEasy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+</body>
+</html>

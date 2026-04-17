@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a new ShopEasy account to start shopping. Free registration.">
+    <title>Register — ShopEasy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
+</head>
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="container">
+            <a href="index.html" class="navbar-brand">
+                <span class="logo-icon">🛍️</span>
+                <span class="logo">Shop<span>Easy</span></span>
+            </a>
+            <div class="navbar-nav">
+                <a href="index.html" class="nav-link"><span class="icon">🏠</span> Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="main-content auth-page">
+        <div class="auth-card">
+            <div class="auth-header">
+                <h1>Create Account 🚀</h1>
+                <p>Join ShopEasy for the best shopping experience</p>
+            </div>
+
+            <div id="form-error" class="alert alert-error" style="display:none;"></div>
+
+            <form id="register-form">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" placeholder="Enter your full name" required autocomplete="name">
+                    <div class="error-msg">Name is required</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required autocomplete="email">
+                    <div class="error-msg">Please enter a valid email</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Create a password (min 6 chars)" required autocomplete="new-password">
+                    <div class="error-msg">Password must be at least 6 characters</div>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirm-password">Confirm Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm your password" required autocomplete="new-password">
+                    <div class="error-msg">Passwords do not match</div>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-lg btn-block">Create Account</button>
+            </form>
+
+            <div class="form-footer">
+                <p>Already have an account? <a href="login.html">Sign in</a></p>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/api.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
